@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="description" content="NeverLeft is an independent software studio building thoughtful Android apps and digital experiences." />
+  <meta property="og:title" content="NeverLeft — Software, considered." />
+  <meta property="og:description" content="Three focused products. One standard: thoughtful software." />
+  <meta property="og:type" content="website" />
+  <title>NeverLeft — Software, considered.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0c;
+      --panel: #111316;
+      --panel-2: #15181c;
+      --text: #f2f3f1;
+      --muted: #91969d;
+      --soft: #c5c9cc;
+      --line: rgba(255,255,255,.11);
+      --line-strong: rgba(255,255,255,.19);
+      --accent: #c8f169;
+      --accent-dark: #9ecb3e;
+      --blue: #a8d8ef;
+      --radius: 22px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(157,196,91,.09), transparent 30%),
+        radial-gradient(ellipse at 12% 42%, rgba(91,132,160,.075), transparent 34%),
+        linear-gradient(180deg, #090a0c 0%, #0b0d0f 52%, #090a0c 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 17px; height: 1px; background: var(--accent); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section-head h2 { margin: 12px 0 0; font-size: clamp(34px, 5vw, 58px); line-height: .98; letter-spacing: -.065em; font-weight: 540; }
+    .section-head p { max-width: 300px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      z-index: 50;
+      top: 0; left: 0; right: 0;
+      border-bottom: 1px solid transparent;
+      transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+    }
+    .site-header.scrolled { background: rgba(9,10,12,.78); border-color: var(--line); backdrop-filter: blur(18px); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 170px; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(200,241,105,.48); border-radius: 9px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: -.1em; box-shadow: 0 0 24px rgba(200,241,105,.08); }
+    .brand-name { font-size: 13px; font-weight: 750; letter-spacing: .12em; }
+    .brand-name span { color: var(--muted); font-weight: 450; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { color: #aeb3b8; font-size: 12px; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11px; font-weight: 650; transition: border-color .2s, background .2s; }
+    .nav-cta:hover { border-color: rgba(200,241,105,.6); background: rgba(200,241,105,.07); }
+    .nav-cta svg { width: 13px; height: 13px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); color: var(--text); background: transparent; border-radius: 50%; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 760px; padding: 165px 0 82px; position: relative; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); align-items: center; gap: 40px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(200,241,105,.8); }
+    .hero-kicker span:last-child { color: #a4aaad; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(56px, 8vw, 110px); line-height: .91; letter-spacing: -.085em; font-weight: 520; }
+    h1 .line-muted { color: #747a80; }
+    h1 .line-accent { color: var(--accent); }
+    .hero-description { max-width: 430px; margin: 30px 0 0; color: #a1a7ad; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button-primary, .button-secondary { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 19px; border-radius: 999px; font-size: 11px; font-weight: 750; letter-spacing: .015em; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+    .button-primary { background: var(--accent); color: #11150a; border: 1px solid var(--accent); }
+    .button-primary:hover { background: #d7ff7b; transform: translateY(-2px); }
+    .button-secondary { color: #e4e7e5; border: 1px solid var(--line-strong); background: rgba(255,255,255,.015); }
+    .button-secondary:hover { border-color: rgba(255,255,255,.4); transform: translateY(-2px); }
+    .button-primary svg, .button-secondary svg { width: 14px; height: 14px; }
+    .hero-footnote { display: flex; align-items: center; gap: 16px; margin-top: 56px; color: #777e83; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-footnote .divider { width: 30px; height: 1px; background: #42484c; }
+
+    .hero-art { position: relative; min-height: 490px; display: grid; place-items: center; isolation: isolate; }
+    .art-grid { position: absolute; inset: 8% -7% 4% -5%; opacity: .38; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 38px 38px; mask-image: radial-gradient(ellipse, #000 5%, transparent 72%); }
+    .orbit { position: absolute; width: min(90%, 420px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transform: rotate(-24deg) scaleY(.72); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(200,241,105,.25); border-radius: 50%; inset: 12%; }
+    .orbit::after { inset: 25%; border-color: rgba(255,255,255,.10); }
+    .orbit-two { width: min(75%, 350px); transform: rotate(50deg) scaleY(.78); border-color: rgba(180,208,223,.2); }
+    .orbit-two::before { border-color: rgba(180,208,223,.17); }
+    .core { position: relative; width: 172px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 25%, #e7f4bd 0%, #b8d96f 9%, #566a36 27%, #172017 53%, #090c0a 73%); box-shadow: 0 0 55px rgba(200,241,105,.16), inset -18px -22px 38px rgba(0,0,0,.82), inset 5px 7px 22px rgba(255,255,255,.13); animation: float 7s ease-in-out infinite; }
+    .core::before { content: ""; position: absolute; inset: -17px; border: 1px solid rgba(200,241,105,.42); border-radius: 50%; box-shadow: 0 0 26px rgba(200,241,105,.12); }
+    .core::after { content: "NL"; color: rgba(243,255,213,.88); font-size: 22px; font-weight: 700; letter-spacing: -.12em; text-shadow: 0 0 22px rgba(200,241,105,.8); }
+    .orbit-point { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); top: 16%; left: 23%; }
+    .art-label { position: absolute; color: #777f83; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .art-label.top { top: 10%; right: 4%; }
+    .art-label.bottom { bottom: 12%; left: 1%; }
+    .art-index { position: absolute; right: 0; bottom: 8%; display: flex; align-items: baseline; gap: 8px; color: #596066; font-size: 10px; letter-spacing: .1em; }
+    .art-index strong { color: #d0d4d1; font-size: 24px; font-weight: 450; letter-spacing: -.06em; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+
+    /* Product strip */
+    .signal-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.015); }
+    .signal-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .signal-label { color: #777f83; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+    .signal-items { display: flex; align-items: center; gap: clamp(18px, 4vw, 52px); color: #c3c8c4; font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    .signal-items span { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .signal-items i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+    /* Work */
+    .work-section { padding: 128px 0 112px; }
+    .work-list { display: grid; gap: 17px; }
+    .project-card { display: grid; grid-template-columns: minmax(0, .92fr) minmax(340px, 1.08fr); min-height: 390px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: linear-gradient(115deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); transition: border-color .3s ease, transform .3s ease; }
+    .project-card:hover { border-color: rgba(255,255,255,.24); transform: translateY(-3px); }
+    .project-copy { padding: clamp(27px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-start; }
+    .project-meta { display: flex; align-items: center; gap: 11px; color: #8c9498; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .project-number { color: var(--accent); }
+    .project-copy h3 { margin: 30px 0 8px; font-size: clamp(32px, 4vw, 47px); line-height: 1; letter-spacing: -.065em; font-weight: 530; }
+    .project-tagline { color: #d2d7d3; font-size: 13px; }
+    .project-copy p { max-width: 390px; margin: 18px 0 0; color: #92999d; font-size: 12px; line-height: 1.85; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .chip { padding: 7px 9px; border: 1px solid var(--line); border-radius: 999px; color: #9ca4a6; font-size: 9px; letter-spacing: .04em; }
+    .project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 17px; margin-top: auto; padding-top: 29px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: #e0e5df; font-size: 10px; font-weight: 700; transition: color .2s; }
+    .text-link:hover { color: var(--accent); }
+    .text-link svg { width: 13px; height: 13px; }
+    .text-link.download { color: var(--accent); }
+    .project-visual { min-height: 330px; display: grid; place-items: center; position: relative; overflow: hidden; border-left: 1px solid var(--line); background: #11161a; }
+    .project-visual::before { content: ""; position: absolute; inset: 0; opacity: .48; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(ellipse, #000 5%, transparent 78%); }
+
+    /* DeviceInfo visual */
+    .device-visual { background: radial-gradient(ellipse at 50% 48%, rgba(136,181,116,.14), transparent 60%), #111619; }
+    .phone { position: relative; z-index: 1; width: 185px; min-height: 295px; padding: 13px 12px 15px; border: 1px solid rgba(255,255,255,.25); border-radius: 27px; background: linear-gradient(145deg, #272e2e, #090d0e 62%); box-shadow: 0 22px 65px rgba(0,0,0,.55), inset 0 0 0 4px rgba(255,255,255,.025); transform: rotate(-5deg); }
+    .phone-notch { width: 57px; height: 5px; border-radius: 9px; background: #050708; margin: 0 auto 14px; }
+    .phone-top { display: flex; justify-content: space-between; color: #e7ece7; font-size: 8px; margin-bottom: 13px; }
+    .phone-title { font-size: 15px; letter-spacing: -.04em; font-weight: 650; }
+    .phone-sub { color: #78827c; font-size: 7px; margin-top: 3px; }
+    .phone-stat { display: flex; justify-content: space-between; align-items: center; padding: 10px 9px; margin-top: 7px; border: 1px solid rgba(255,255,255,.07); border-radius: 9px; background: rgba(255,255,255,.035); }
+    .phone-stat small { display: block; color: #8b948d; font-size: 7px; margin-bottom: 3px; }
+    .phone-stat b { color: #e6eee6; font-size: 10px; font-weight: 600; }
+    .phone-stat em { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .device-orbit { position: absolute; width: 340px; aspect-ratio: 1; border: 1px solid rgba(200,241,105,.19); border-radius: 50%; transform: scaleY(.48) rotate(-25deg); }
+    .device-orbit::after { content: ""; position: absolute; inset: 25%; border: 1px solid rgba(200,241,105,.15); border-radius: 50%; }
+    .visual-caption { position: absolute; bottom: 22px; left: 25px; color: #859087; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
+
+    /* SHEEN visual */
+    .sheen-visual { background: radial-gradient(ellipse at 47% 45%, rgba(170,218,241,.2), transparent 61%), #141b22; }
+    .sheen-halo { position: absolute; width: 330px; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(190,226,246,.23); box-shadow: 0 0 70px rgba(155,211,240,.07), inset 0 0 70px rgba(155,211,240,.05); }
+    .note-window { z-index: 1; width: min(72%, 315px); padding: 22px; border-radius: 14px; border: 1px solid rgba(221,239,248,.56); background: linear-gradient(145deg, rgba(232,246,252,.96), rgba(191,222,239,.91)); color: #253848; box-shadow: 0 24px 75px rgba(0,0,0,.35); transform: rotate(3deg); }
+    .note-top { display: flex; justify-content: space-between; align-items: center; color: #648098; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .note-dot { width: 6px; height: 6px; background: #75a7c7; border-radius: 50%; }
+    .note-window h4 { margin: 24px 0 11px; font-family: Georgia, serif; font-size: 27px; font-weight: 450; letter-spacing: -.05em; }
+    .note-window p { margin: 0; color: #587186; font-family: Georgia, serif; font-size: 10px; line-height: 1.8; }
+    .note-lines { display: grid; gap: 6px; margin-top: 19px; }
+    .note-lines span { height: 3px; border-radius: 5px; background: rgba(72,111,139,.2); }
+    .note-lines span:nth-child(2) { width: 83%; }
+    .note-lines span:nth-child(3) { width: 66%; }
+
+    /* Calculator visual */
+    .calc-visual { background: radial-gradient(ellipse at 50% 45%, rgba(67,194,229,.14), transparent 60%), #10151b; }
+    .calc-glow { position: absolute; width: 320px; height: 210px; border-radius: 50%; background: rgba(32,173,228,.12); filter: blur(55px); }
+    .calculator { z-index: 1; width: 218px; padding: 15px; border: 1px solid rgba(112,220,244,.42); border-radius: 15px; background: linear-gradient(145deg, #1b2630, #090e14); box-shadow: 0 0 35px rgba(31,174,224,.12), 0 22px 60px rgba(0,0,0,.6), inset 0 0 20px rgba(66,205,238,.045); transform: rotate(-4deg); }
+    .calc-brand { color: #6bcfea; font-size: 7px; letter-spacing: .2em; }
+    .calc-screen { height: 67px; display: flex; flex-direction: column; justify-content: end; align-items: end; gap: 5px; padding: 10px 3px; margin: 10px 0 12px; border-bottom: 1px solid rgba(91,211,244,.23); }
+    .calc-screen small { color: #638a9c; font-size: 8px; }
+    .calc-screen strong { color: #b7f5ff; font-size: 26px; font-weight: 400; text-shadow: 0 0 13px rgba(91,211,244,.55); }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .calc-keys span { display: grid; place-items: center; height: 28px; border: 1px solid rgba(95,198,226,.18); border-radius: 6px; color: #b5dce7; background: rgba(76,172,198,.07); font-size: 9px; }
+    .calc-keys span:nth-child(4n), .calc-keys span:last-child { color: #10181a; background: #83e8f5; border-color: #83e8f5; box-shadow: 0 0 13px rgba(83,221,238,.22); }
+
+    /* Philosophy */
+    .manifesto { padding: 94px 0 118px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(255,255,255,.015), transparent 65%); }
+    .manifesto-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; align-items: start; }
+    .manifesto-side { padding-top: 8px; }
+    .manifesto-side .eyebrow { margin-bottom: 18px; }
+    .manifesto-side p { max-width: 220px; color: #828b8e; font-size: 11px; line-height: 1.8; }
+    .manifesto-main h2 { max-width: 760px; margin: 0; font-size: clamp(36px, 5.2vw, 65px); line-height: 1.07; letter-spacing: -.07em; font-weight: 480; }
+    .manifesto-main h2 span { color: #858d8f; }
+    .manifesto-points { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .manifesto-points strong { display: block; margin-bottom: 9px; color: var(--accent); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .manifesto-points p { margin: 0; color: #858e91; font-size: 10px; line-height: 1.8; }
+
+    /* Closing */
+    .contact-section { padding: 116px 0 105px; }
+    .contact-panel { position: relative; min-height: 300px; padding: clamp(30px, 5vw, 62px); display: flex; align-items: end; justify-content: space-between; gap: 30px; overflow: hidden; border: 1px solid rgba(200,241,105,.25); border-radius: var(--radius); background: radial-gradient(ellipse at 88% 0%, rgba(200,241,105,.13), transparent 44%), linear-gradient(120deg, #141914, #101311 70%); }
+    .contact-panel::before { content: "NL"; position: absolute; right: 5%; top: -54%; color: rgba(200,241,105,.035); font-size: clamp(220px, 34vw, 450px); font-weight: 850; letter-spacing: -.14em; line-height: 1; pointer-events: none; }
+    .contact-copy { position: relative; z-index: 1; }
+    .contact-copy h2 { max-width: 580px; margin: 18px 0 0; font-size: clamp(37px, 5vw, 62px); line-height: .98; letter-spacing: -.07em; font-weight: 500; }
+    .contact-copy p { margin: 17px 0 0; color: #99a29a; font-size: 12px; }
+    .contact-action { position: relative; z-index: 1; flex-shrink: 0; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-left { display: flex; align-items: center; gap: 13px; color: #858e90; font-size: 10px; }
+    .footer-left strong { color: #e6e9e5; letter-spacing: .1em; }
+    .footer-links { display: flex; align-items: center; gap: 23px; color: #858e90; font-size: 10px; }
+    .footer-links a:hover { color: var(--accent); }
+    .back-top { display: inline-flex; align-items: center; gap: 7px; }
+    .back-top svg { width: 12px; height: 12px; }
+
+    /* Reveal / progress */
+    .progress { position: fixed; z-index: 100; top: 0; left: 0; height: 2px; width: 0; background: var(--accent); box-shadow: 0 0 12px rgba(200,241,105,.55); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+
+    @media (max-width: 900px) {
+      .hero { min-height: auto; padding: 145px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr .78fr; gap: 10px; }
+      .hero-art { min-height: 380px; }
+      .project-card { grid-template-columns: 1fr .9fr; }
+      .project-visual { min-height: 360px; }
+      .manifesto-grid { gap: 35px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 38px)); }
+      .nav { height: 68px; }
+      .brand { min-width: auto; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 19px; right: 19px; padding: 18px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line-strong); border-radius: 15px; background: rgba(13,15,17,.97); backdrop-filter: blur(18px); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 7px; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { padding: 125px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(58px, 15vw, 88px); }
+      .hero-description { font-size: 13px; }
+      .hero-footnote { margin-top: 37px; }
+      .hero-art { min-height: 305px; margin-top: 2px; }
+      .core { width: 125px; }
+      .orbit { width: 270px; }
+      .orbit-two { width: 235px; }
+      .art-label.top { top: 6%; right: 5%; }
+      .art-label.bottom { bottom: 4%; left: 2%; }
+      .art-index { bottom: 2%; }
+      .signal-inner { min-height: 100px; display: block; padding-block: 19px; }
+      .signal-label { display: block; margin-bottom: 14px; }
+      .signal-items { justify-content: space-between; flex-wrap: wrap; row-gap: 12px; font-size: 8px; gap: 12px; }
+      .work-section { padding: 84px 0 78px; }
+      .section-head { display: block; margin-bottom: 25px; }
+      .section-head p { margin-top: 15px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-copy { min-height: 355px; padding: 27px; }
+      .project-copy h3 { margin-top: 24px; }
+      .project-visual { min-height: 300px; border-left: 0; border-top: 1px solid var(--line); }
+      .project-card:nth-child(2) .project-copy { order: 0; }
+      .manifesto { padding: 75px 0 80px; }
+      .manifesto-grid { grid-template-columns: 1fr; gap: 26px; }
+      .manifesto-side p { max-width: 330px; }
+      .manifesto-points { grid-template-columns: 1fr; gap: 17px; margin-top: 32px; }
+      .manifesto-points div { display: grid; grid-template-columns: 95px 1fr; gap: 13px; }
+      .manifesto-points strong { margin: 2px 0 0; }
+      .contact-section { padding: 78px 0 73px; }
+      .contact-panel { display: block; min-height: 300px; }
+      .contact-action { margin-top: 29px; }
+      .footer-inner { min-height: 120px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 15px; padding-block: 24px; }
+      .footer-links { flex-wrap: wrap; gap: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="site-header" id="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="NeverLeft home">
+        <span class="brand-mark">N/L</span>
+        <span class="brand-name">NEVERLEFT<span>®</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#work">Products</a>
+        <a href="#approach">Our approach</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/neverleftdevs" target="_blank" rel="noopener noreferrer">
+        Explore GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><i class="live-dot"></i><span>Independent software studio</span></div>
+          <h1>Software,<br><span class="line-muted">considered.</span><br><span class="line-accent">Made useful.</span></h1>
+          <p class="hero-description">We build focused digital products that make everyday technology feel simpler, more capable and more human.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#work">Explore our work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a class="button-secondary" href="https://github.com/neverleftdevs" target="_blank" rel="noopener noreferrer">Open GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <div class="hero-footnote"><span>Built with intent</span><i class="divider"></i><span>Designed for people</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="orbit"><i class="orbit-point"></i></div>
+          <div class="orbit orbit-two"></div>
+          <div class="core"></div>
+          <span class="art-label top">Ideas into interfaces</span>
+          <span class="art-label bottom">Never standing still / 001</span>
+          <div class="art-index"><strong>03</strong><span>Products in focus</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip">
+      <div class="wrap signal-inner">
+        <span class="signal-label">What guides the work</span>
+        <div class="signal-items">
+          <span><i></i> Clarity</span>
+          <span><i></i> Craft</span>
+          <span><i></i> Utility</span>
+          <span><i></i> Open development</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="work-section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected work / 01—03</span><h2>Small details.<br>Better experiences.</h2></div>
+          <p>Three products, each built around a clear purpose. Explore the project or head to its latest release.</p>
+        </div>
+
+        <div class="work-list">
+          <article class="project-card reveal">
+            <div class="project-copy">
+              <div class="project-meta"><span class="project-number">01</span><span>Device intelligence / v1.1.1</span></div>
+              <h3>DeviceInfo</h3>
+              <div class="project-tagline">Know your device. Beyond the specifications.</div>
+              <p>A native Android diagnostics app that brings hardware, system, battery, storage and device information into one considered interface.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Apache 2.0</span></div>
+              <div class="project-actions">
+                <a class="text-link download" href="https://github.com/neverleftdevs/DeviceInfo/releases" target="_blank" rel="noopener noreferrer">Download APK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+                <a class="text-link" href="https://github.com/neverleftdevs/DeviceInfo" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+              </div>
+            </div>
+            <div class="project-visual device-visual" aria-label="Illustration of the DeviceInfo app interface">
+              <div class="device-orbit"></div>
+              <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-top"><span>9:41</span><span>● ● ▰</span></div>
+                <div class="phone-title">Device overview</div>
+                <div class="phone-sub">Your device, at a glance.</div>
+                <div class="phone-stat"><div><small>Device</small><b>Android device</b></div><em></em></div>
+                <div class="phone-stat"><div><small>System</small><b>Android OS</b></div><em></em></div>
+                <div class="phone-stat"><div><small>Hardware</small><b>CPU · Display · RAM</b></div><em></em></div>
+                <div class="phone-stat"><div><small>Battery</small><b>Live diagnostics</b></div><em></em></div>
+              </div>
+              <span class="visual-caption">01 / System intelligence</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-1">
+            <div class="project-copy">
+              <div class="project-meta"><span class="project-number">02</span><span>Personal notes / v1.0.1</span></div>
+              <h3>SHEEN Notes</h3>
+              <div class="project-tagline">A beautiful home for your thoughts.</div>
+              <p>A modern, minimal note-taking experience with rich-text editing, instant search and local storage. Designed for calm, focused writing—online or offline.</p>
+              <div class="chips"><span class="chip">Offline-first</span><span class="chip">Minimal design</span><span class="chip">Local storage</span></div>
+              <div class="project-actions">
+                <a class="text-link download" href="https://github.com/neverleftdevs/Sheen-Notes/releases" target="_blank" rel="noopener noreferrer">Download APK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+                <a class="text-link" href="https://github.com/neverleftdevs/Sheen-Notes" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+              </div>
+            </div>
+            <div class="project-visual sheen-visual" aria-label="Illustration of a SHEEN Notes page">
+              <div class="sheen-halo"></div>
+              <div class="note-window">
+                <div class="note-top"><span>Personal / Notes</span><i class="note-dot"></i></div>
+                <h4>Clear your mind.</h4>
+                <p>A place for the ideas worth keeping. A little space to think, write and return to what matters.</p>
+                <div class="note-lines"><span></span><span></span><span></span></div>
+              </div>
+              <span class="visual-caption">02 / Space for thought</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-2">
+            <div class="project-copy">
+              <div class="project-meta"><span class="project-number">03</span><span>Utility / APK build v1.0.0</span></div>
+              <h3>Cyberpunk<br>Calculator</h3>
+              <div class="project-tagline">A little calculation. A different atmosphere.</div>
+              <p>A lightweight calculator experience with a futuristic neon interface, responsive layout and essential arithmetic tools. The available Android APK packages the web-based calculator experience.</p>
+              <div class="chips"><span class="chip">Calculator</span><span class="chip">Neon interface</span><span class="chip">Responsive</span></div>
+              <div class="project-actions">
+                <a class="text-link download" href="https://github.com/neverleftdevs/Cyberpunk-Calculator/releases" target="_blank" rel="noopener noreferrer">Download APK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+                <a class="text-link" href="https://github.com/neverleftdevs/Cyberpunk-Calculator" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+              </div>
+            </div>
+            <div class="project-visual calc-visual" aria-label="Illustration of a futuristic calculator interface">
+              <div class="calc-glow"></div>
+              <div class="calculator">
+                <div class="calc-brand">CYBER / CALC</div>
+                <div class="calc-screen"><small>12 × 8</small><strong>96</strong></div>
+                <div class="calc-keys">
+                  <span>AC</span><span>±</span><span>%</span><span>÷</span>
+                  <span>7</span><span>8</span><span>9</span><span>×</span>
+                  <span>4</span><span>5</span><span>6</span><span>−</span>
+                  <span>1</span><span>2</span><span>3</span><span>+</span>
+                  <span>0</span><span>.</span><span>⌫</span><span>=</span>
+                </div>
+              </div>
+              <span class="visual-caption">03 / Utility, reimagined</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="approach">
+      <div class="wrap manifesto-grid">
+        <div class="manifesto-side reveal">
+          <span class="eyebrow">The thinking / 02</span>
+          <p>Good software is not measured by how much it does. It is measured by how naturally it fits into life.</p>
+        </div>
+        <div class="manifesto-main reveal delay-1">
+          <h2>Technology should get out of the way.<br><span>The experience should stay with you.</span></h2>
+          <div class="manifesto-points">
+            <div><strong>01 / Purpose</strong><p>Start with a real need. Keep every feature intentional.</p></div>
+            <div><strong>02 / Detail</strong><p>Care about the small interactions as much as the big idea.</p></div>
+            <div><strong>03 / Trust</strong><p>Build with transparency, thoughtful defaults and user control.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="about">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">The next chapter</span>
+            <h2>Built with curiosity.<br>Open to what’s next.</h2>
+            <p>Follow the work, explore the source, and see what we build next.</p>
+          </div>
+          <div class="contact-action">
+            <a class="button-primary" href="https://github.com/neverleftdevs" target="_blank" rel="noopener noreferrer">Visit NeverLeft on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-left"><span class="brand-mark">N/L</span><strong>NEVERLEFT</strong><span>© <span id="year">2026</span> · Independent software studio</span></div>
+      <div class="footer-links">
+        <a href="https://github.com/neverleftdevs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/neverleftdevs/DeviceInfo/releases" target="_blank" rel="noopener noreferrer">DeviceInfo releases</a>
+        <a href="https://github.com/neverleftdevs/Sheen-Notes/releases" target="_blank" rel="noopener noreferrer">SHEEN releases</a>
+        <a class="back-top" href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 14 6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const progress = document.getElementById('progress');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const year = document.getElementById('year');
+
+      year.textContent = new Date().getFullYear();
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
+        progress.style.width = `${percent}%`;
+        header.classList.toggle('scrolled', scrollTop > 18);
+      };
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      }));
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
