@@ -155,9 +155,8 @@
       }
     ],
     "variant": "chip",
-    "fill": "brand",
-    "card": true,
-    "shape": "soft"
+    "fill": "outlined",
+    "card": true
   },
   "buttons": {
     "items": [
