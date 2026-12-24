@@ -173,7 +173,7 @@
     ],
     "variant": "icon",
     "fill": "brand",
-    "card": true
+    "card": false
   },
   "buttons": {
     "items": [
