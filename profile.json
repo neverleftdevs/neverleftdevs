@@ -3,7 +3,7 @@
   "login": "neverleftdevs",
   "seed": "#FF5CA8",
   "seedFromAvatar": false,
-  "scheme": "tonalSpot",
+  "scheme": "vibrant",
   "motion": true,
   "iconFill": true,
   "order": [
@@ -20,14 +20,14 @@
   "hidden": [],
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "",
-    "subtitle": "Tech enthusiast and aspiring developer from Kashmir, India. Passionate about Android development, open-source software, and building useful ",
+    "name": "Jahanzeb",
+    "subtitle": "Tech enthusiast and aspiring developer from Kashmir. Passionate about Android...",
     "typing": true,
-    "avatarShape": "soft",
+    "avatarShape": "sunny",
     "chips": [
       {
         "icon": "location_on",
-        "label": "Kashmir "
+        "label": "Kashmir"
       },
       {
         "icon": "code",
@@ -40,15 +40,15 @@
     "items": [
       {
         "icon": "person",
-        "label": "Developer and UI designer"
+        "label": "Developer and designer"
+      },
+      {
+        "icon": "code",
+        "label": "Developer Of Bonnet and SHEEN Notes"
       },
       {
         "icon": "palette",
         "label": "Into Material Design"
-      },
-      {
-        "icon": "edit_square",
-        "label": "Developer Of Bonnet & SHEEN Notes"
       }
     ]
   },
@@ -79,8 +79,12 @@
             "label": "C++"
           },
           {
-            "icon": "brand:github",
-            "label": ""
+            "icon": "brand:javascript",
+            "label": "Java "
+          },
+          {
+            "icon": "brand:html5",
+            "label": "HTML"
           }
         ]
       },
@@ -101,7 +105,7 @@
           },
           {
             "icon": "brand:claude",
-            "label": "Claude"
+            "label": "Claude "
           },
           {
             "icon": "brand:googlegemini",
@@ -114,7 +118,20 @@
   "projects": {
     "source": "pinned",
     "repos": [],
-    "overrides": {},
+    "overrides": {
+      "DeviceInfo": {
+        "icon": "devices_other"
+      },
+      "Sheen-Notes": {
+        "icon": "notes"
+      },
+      "Cyberpunk-Calculator": {
+        "icon": "calculate"
+      },
+      "neverleftdevs": {
+        "icon": "developer_mode_tv"
+      }
+    },
     "empty": "No description yet.",
     "fork": "Fork"
   },
@@ -138,41 +155,41 @@
   "socials": {
     "items": [
       {
-        "icon": "brand:chromewebstore",
-        "url": "https://neverleftdevs.github.io/neverleftdevs/"
+        "icon": "brand:telegram",
+        "url": "https://t.me/rather_jahanzeb"
       },
       {
-        "icon": "brand:youtube",
-        "url": "https://youtube.com/@pnwylf"
+        "icon": "brand:chromewebstore",
+        "url": "https://neverleftdevs.github.io/neverleftdevs/"
       },
       {
         "icon": "brand:instagram",
         "url": "https://www.instagram.com/rather_jahanzeb"
       },
       {
-        "icon": "brand:gmail",
-        "url": "jahanzeb.h17@gmail.com"
+        "icon": "brand:youtube",
+        "url": "https://youtube.com/@pnwylf"
       }
     ],
-    "variant": "chip",
-    "fill": "outlined",
+    "variant": "icon",
+    "fill": "brand",
     "card": true
   },
   "buttons": {
     "items": [
       {
         "icon": "language",
-        "label": "My website",
+        "label": "Visit My Website",
         "url": "https://neverleftdevs.github.io/neverleftdevs/",
         "style": "filled"
       },
       {
         "icon": "book_2",
-        "label": "My Work",
-        "url": "",
+        "label": "My Repositories",
+        "url": "https://github.com/neverleftdevs?tab=repositories",
         "style": "tonal"
       }
     ],
-    "card": false
+    "card": true
   }
 }
