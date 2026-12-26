@@ -1,0 +1,242 @@
+{
+ "key": "96598e97",
+ "stars": 59,
+ "contributions": 150,
+ "repos": 4,
+ "followers": 8,
+ "languages": [
+  [
+   "Kotlin",
+   1793627
+  ],
+  [
+   "HTML",
+   149128
+  ]
+ ],
+ "days": [
+  [
+   {
+    "c": 0,
+    "day": 6,
+    "today": false
+   },
+   {
+    "c": 13,
+    "day": 7,
+    "today": false
+   },
+   {
+    "c": 13,
+    "day": 8,
+    "today": false
+   },
+   {
+    "c": 3,
+    "day": 9,
+    "today": false
+   },
+   {
+    "c": 6,
+    "day": 10,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 11,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 12,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 13,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 14,
+    "today": false
+   },
+   {
+    "c": 5,
+    "day": 15,
+    "today": false
+   },
+   {
+    "c": 8,
+    "day": 16,
+    "today": false
+   },
+   {
+    "c": 4,
+    "day": 17,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 18,
+    "today": false
+   },
+   {
+    "c": 2,
+    "day": 19,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 3,
+    "day": 20,
+    "today": false
+   },
+   {
+    "c": 6,
+    "day": 21,
+    "today": false
+   },
+   {
+    "c": 8,
+    "day": 22,
+    "today": false
+   },
+   {
+    "c": 6,
+    "day": 23,
+    "today": false
+   },
+   {
+    "c": 15,
+    "day": 24,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 25,
+    "today": false
+   },
+   {
+    "c": 2,
+    "day": 26,
+    "today": true
+   }
+  ]
+ ],
+ "streak": {
+  "current": 1,
+  "longest": 6
+ },
+ "pins": [
+  {
+   "name": "DeviceInfo",
+   "url": "https://github.com/neverleftdevs/DeviceInfo",
+   "text": "Bonnet Formerly DeviceInfo",
+   "fork": false,
+   "stars": 51,
+   "language": "Kotlin",
+   "topics": [
+    "device-management",
+    "integrity",
+    "integrity-checker",
+    "magisk",
+    "ram",
+    "root",
+    "shizuku",
+    "storage",
+    "neverleftdevs"
+   ]
+  },
+  {
+   "name": "Sheen-Notes",
+   "url": "https://github.com/neverleftdevs/Sheen-Notes",
+   "text": "Fast • Offline • Minimalist Note Taking App",
+   "fork": false,
+   "stars": 5,
+   "language": "Kotlin",
+   "topics": [
+    "apps",
+    "neverleftdevs",
+    "note-taking",
+    "notes"
+   ]
+  },
+  {
+   "name": "Studly",
+   "url": "https://github.com/irtizah07/Studly",
+   "text": "SyllabyTrackly — A premium, all-in-one student productivity platform featuring syllabus tracking, task management, notes, Pomodoro focus sessions, study analytics, gamification, online study rooms, and a dedicated admin dashboard. Built to help students organize, focus, track progress, and achieve more.",
+   "fork": false,
+   "stars": 7,
+   "language": "Kotlin",
+   "topics": []
+  }
+ ],
+ "all": [
+  {
+   "name": "DeviceInfo",
+   "url": "https://github.com/neverleftdevs/DeviceInfo",
+   "text": "Bonnet Formerly DeviceInfo",
+   "fork": false,
+   "stars": 51,
+   "language": "Kotlin",
+   "topics": [
+    "device-management",
+    "integrity",
+    "integrity-checker",
+    "magisk",
+    "ram",
+    "root",
+    "shizuku",
+    "storage",
+    "neverleftdevs"
+   ]
+  },
+  {
+   "name": "Sheen-Notes",
+   "url": "https://github.com/neverleftdevs/Sheen-Notes",
+   "text": "Fast • Offline • Minimalist Note Taking App",
+   "fork": false,
+   "stars": 5,
+   "language": "Kotlin",
+   "topics": [
+    "apps",
+    "neverleftdevs",
+    "note-taking",
+    "notes"
+   ]
+  },
+  {
+   "name": "Cyberpunk-Calculator",
+   "url": "https://github.com/neverleftdevs/Cyberpunk-Calculator",
+   "text": "A futuristic Cyberpunk-themed Calculator with glowing neon visuals inspired by sci-fi interfaces. Designed to combine a modern cyber aesthetic with smooth and responsive calculator functionality.",
+   "fork": false,
+   "stars": 3,
+   "language": null,
+   "topics": [
+    "calculator",
+    "calculator-application",
+    "neverleftdevs"
+   ]
+  },
+  {
+   "name": "neverleftdevs",
+   "url": "https://github.com/neverleftdevs/neverleftdevs",
+   "text": "Hey! I'm a student, tech enthusiast, and aspiring developer from Kashmir, India.  I'm passionate about technology, open-source software, Android development, and building things that make everyday digital experiences better.",
+   "fork": false,
+   "stars": 0,
+   "language": "HTML",
+   "topics": [
+    "neverleftdevs",
+    "android",
+    "android-app",
+    "android-application",
+    "apps",
+    "mods"
+   ]
+  }
+ ]
+}

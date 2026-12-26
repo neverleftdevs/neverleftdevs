@@ -10,7 +10,7 @@
 
 <a href="https://github.com/neverleftdevs/DeviceInfo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-deviceinfo-dark.svg"><img src="assets/project-deviceinfo-light.svg" width="49%" alt="DeviceInfo"></picture></a>&nbsp;<a href="https://github.com/neverleftdevs/Sheen-Notes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sheen-notes-dark.svg"><img src="assets/project-sheen-notes-light.svg" width="49%" alt="Sheen-Notes"></picture></a>
 
-<a href="https://github.com/neverleftdevs/Cyberpunk-Calculator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cyberpunk-calculator-dark.svg"><img src="assets/project-cyberpunk-calculator-light.svg" width="49%" alt="Cyberpunk-Calculator"></picture></a>&nbsp;<a href="https://github.com/neverleftdevs/neverleftdevs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-neverleftdevs-dark.svg"><img src="assets/project-neverleftdevs-light.svg" width="49%" alt="neverleftdevs"></picture></a>
+<a href="https://github.com/irtizah07/Studly"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-studly-dark.svg"><img src="assets/project-studly-light.svg" width="49%" alt="Studly"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
