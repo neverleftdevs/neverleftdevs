@@ -17,9 +17,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Checkout repository (SHA-256)
+        run: |
+          git clone --depth=1 --branch main https://x-access-token:${{ secrets.PROFILE_TOKEN || github.token }}@github.com/${{ github.repository }}.git .
       - uses: metawka/expressive-profile@v1
         with:
           token: ${{ secrets.PROFILE_TOKEN || github.token }}
