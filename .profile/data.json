@@ -1,6 +1,6 @@
 {
- "key": "eb474442",
- "stars": 62,
+ "key": "79db7382",
+ "stars": 63,
  "contributions": 165,
  "repos": 4,
  "followers": 8,
@@ -93,9 +93,13 @@
    {
     "c": 12,
     "day": 27,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 28,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -113,7 +117,7 @@
    "url": "https://github.com/neverleftdevs/DeviceInfo",
    "text": "Bonnet Formerly DeviceInfo",
    "fork": false,
-   "stars": 54,
+   "stars": 55,
    "language": "Kotlin",
    "topics": [
     "device-management",
@@ -157,7 +161,7 @@
    "url": "https://github.com/neverleftdevs/DeviceInfo",
    "text": "Bonnet Formerly DeviceInfo",
    "fork": false,
-   "stars": 54,
+   "stars": 55,
    "language": "Kotlin",
    "topics": [
     "device-management",
