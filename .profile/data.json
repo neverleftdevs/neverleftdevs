@@ -1,13 +1,13 @@
 {
- "key": "1bfc8089",
+ "key": "4cde0f1a",
  "stars": 64,
- "contributions": 172,
+ "contributions": 176,
  "repos": 4,
  "followers": 10,
  "languages": [
   [
    "Kotlin",
-   2190646
+   2217642
   ],
   [
    "HTML",
@@ -111,7 +111,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 4,
     "day": 31,
     "today": true
    },
@@ -120,7 +120,7 @@
   ]
  ],
  "streak": {
-  "current": 2,
+  "current": 3,
   "longest": 6
  },
  "pins": [
@@ -133,13 +133,14 @@
    "language": "Kotlin",
    "topics": [
     "device-management",
-    "integrity",
     "magisk",
     "ram",
     "root",
     "shizuku",
-    "storage",
-    "neverleftdevs"
+    "neverleftdevs",
+    "cpu",
+    "apatch",
+    "kernelsu"
    ]
   },
   {
@@ -176,13 +177,14 @@
    "language": "Kotlin",
    "topics": [
     "device-management",
-    "integrity",
     "magisk",
     "ram",
     "root",
     "shizuku",
-    "storage",
-    "neverleftdevs"
+    "neverleftdevs",
+    "cpu",
+    "apatch",
+    "kernelsu"
    ]
   },
   {
