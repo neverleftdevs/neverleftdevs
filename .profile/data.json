@@ -1,7 +1,7 @@
 {
- "key": "fe1be75d",
+ "key": "dfc92698",
  "stars": 65,
- "contributions": 189,
+ "contributions": 192,
  "repos": 4,
  "followers": 10,
  "languages": [
@@ -11,7 +11,19 @@
   ],
   [
    "HTML",
-   151235
+   124448
+  ],
+  [
+   "TypeScript",
+   28392
+  ],
+  [
+   "CSS",
+   851
+  ],
+  [
+   "JavaScript",
+   561
   ]
  ],
  "days": [
@@ -116,7 +128,7 @@
     "today": false
    },
    {
-    "c": 14,
+    "c": 17,
     "day": 1,
     "today": true
    },
